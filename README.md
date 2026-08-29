@@ -1,5 +1,9 @@
 # CodeAlpha Basic Network Sniffer
 
+<p align="center">
+  <img src="screenshots/00_project_banner.png" alt="CodeAlpha Basic Network Sniffer" width="100%">
+</p>
+
 A Python-based **educational network traffic analysis application** developed for the **CodeAlpha Cyber Security Internship, Task 1: Basic Network Sniffer**.
 
 The project provides **live network packet capture**, **packet inspection**, **protocol filtering**, **offline PCAP analysis**, and **CSV/JSON export** through a desktop GUI built with Python, Tkinter, and Scapy. A command-line interface and automated pytest test suite are also included.
@@ -187,6 +191,7 @@ CodeAlpha_BasicNetworkSniffer/
 │   └── README.md
 │
 ├── screenshots/
+│   ├── 00_project_banner.png
 │   ├── 01_live_capture.jpeg
 │   ├── 02_packet_details.jpeg
 │   ├── 03_protocol_filter.jpeg
@@ -467,6 +472,11 @@ docs/TEST_RESULTS.md
 ---
 
 ## Evidence Screenshots
+
+The repository also includes a project banner used at the top of this README:
+
+![CodeAlpha Basic Network Sniffer Banner](screenshots/00_project_banner.png)
+
 
 The repository includes five screenshots demonstrating the application's primary functionality.
 
