@@ -1,15 +1,18 @@
 # CodeAlpha Basic Network Sniffer
 
-A Python-based educational network traffic analysis application developed as part of the **CodeAlpha Cyber Security Internship, Task 1: Basic Network Sniffer**.
+A Python-based **educational network traffic analysis application** developed for the **CodeAlpha Cyber Security Internship, Task 1: Basic Network Sniffer**.
 
-The project provides **live network packet capture** and **offline analysis of saved PCAP files** through a desktop GUI built with Python, Tkinter, and Scapy.
+The project provides **live network packet capture**, **packet inspection**, **protocol filtering**, **offline PCAP analysis**, and **CSV/JSON export** through a desktop GUI built with Python, Tkinter, and Scapy. A command-line interface and automated pytest test suite are also included.
+
+> **Educational and authorized use only:** Capture or inspect network traffic only on systems, devices, and networks for which you have explicit permission. Do not use this project to monitor or intercept unauthorized traffic.
+
+---
 
 ## Table of Contents
 
 - [Project Overview](#project-overview)
 - [Objectives](#objectives)
 - [Key Features](#key-features)
-- [Screenshots](#screenshots)
 - [Technology Stack](#technology-stack)
 - [Project Structure](#project-structure)
 - [Requirements](#requirements)
@@ -18,10 +21,12 @@ The project provides **live network packet capture** and **offline analysis of s
 - [GUI Workflow](#gui-workflow)
 - [Packet Information](#packet-information)
 - [Protocol Filters](#protocol-filters)
+- [Offline PCAP Analysis](#offline-pcap-analysis)
 - [Save and Export](#save-and-export)
 - [Testing](#testing)
+- [Evidence Screenshots](#evidence-screenshots)
 - [Security and Ethical Use](#security-and-ethical-use)
-- [CodeAlpha Task Mapping](#codealpha-task-mapping)
+- [CodeAlpha Task 1 Mapping](#codealpha-task-1-mapping)
 - [Project Status](#project-status)
 - [Internship Submission](#internship-submission)
 - [Author](#author)
@@ -33,56 +38,76 @@ The project provides **live network packet capture** and **offline analysis of s
 
 The **CodeAlpha Basic Network Sniffer** captures and analyzes network packets using **Python and Scapy**.
 
-The application is designed around the CodeAlpha Task 1 requirements to:
-
-- Capture network traffic packets
-- Analyze captured packets and their structure
-- Identify common network protocols
-- Display source and destination information
-- Display protocol and port information
-- Provide a limited payload preview
-
-The application supports both live and offline workflows:
+The implementation is designed around the CodeAlpha Task 1 workflow:
 
 ```text
-Live Network Capture
-        ↓
+Network Traffic
+      ↓
+Scapy Packet Capture
+      ↓
 Packet Analysis
-        ↓
+      ↓
 GUI Visualization
+      ↓
+Filtering / Inspection / Statistics
+      ↓
+PCAP / CSV / JSON Export
 ```
 
-and:
+The application supports both live and offline workflows.
+
+### Live Capture
 
 ```text
-Saved PCAP File
+Live Network Traffic
         ↓
-Offline Analysis
+   Packet Capture
         ↓
-Packet Inspection
+   Packet Analysis
+        ↓
+  GUI Visualization
+        ↓
+  Packet Inspection
+```
+
+### Offline Analysis
+
+```text
+Saved PCAP / PCAPNG / CAP
+        ↓
+    File Import
+        ↓
+  Offline Analysis
+        ↓
+ Packet Inspection
+        ↓
+ CSV / JSON Export
 ```
 
 ---
 
 ## Objectives
 
-The main objectives of this project are to:
+The main objectives of the project are to:
 
 1. Demonstrate practical network packet capture using Scapy.
-2. Analyze packet metadata and protocol information.
-3. Provide an easy-to-use graphical interface for packet inspection.
-4. Support offline analysis of previously captured traffic.
-5. Provide structured CSV and JSON exports for analyzed packets.
-6. Demonstrate automated testing and basic software reliability practices.
+2. Analyze packet metadata and common protocol information.
+3. Display source and destination addresses and ports.
+4. Inspect packet length, TTL/Hop Limit, and limited payload data.
+5. Filter packets by protocol.
+6. Support offline analysis of previously captured traffic.
+7. Save captures in PCAP format.
+8. Export analyzed packet records to CSV and JSON.
+9. Provide automated testing for the packet-analysis backend.
 
 ---
 
 ## Key Features
 
-### Network Capture
+### Network Packet Capture
 
 - Live packet capture using Scapy
-- IPv4 and IPv6 support
+- IPv4 and IPv6 packet support
 - TCP, UDP, DNS, ICMP, and ARP identification
 - Source and destination IP extraction
 - Source and destination port extraction
@@ -93,14 +118,15 @@ The main objectives of this project are to:
 
 - Structured packet summaries
 - Packet-level detail inspection
-- Limited payload preview
-- Payload displayed in hexadecimal format
-- Printable payload preview
+- Protocol identification
 - Protocol statistics and percentages
+- Limited payload preview
+- Payload shown in hexadecimal form
+- Printable payload preview
 
-### Filtering
+### Protocol Filtering
 
-Supported protocol filters:
+Supported filters:
 
 ```text
 ALL
@@ -117,15 +143,15 @@ ARP
 - PCAPNG import
 - CAP import
 - Offline packet analysis
-- Original packet timestamp preservation
+- Packet timestamp preservation
 - Offline protocol filtering
 - Offline packet inspection
 
 ### Data Management
 
 - Save live captures as PCAP
-- Export analyzed packets to CSV
-- Export analyzed packets to JSON
+- Export analyzed packet data to CSV
+- Export analyzed packet data to JSON
 
 ### Reliability
 
@@ -133,42 +159,6 @@ ARP
 - Responsive GUI during long-running operations
 - Error handling for capture and file operations
 - Automated pytest test suite
-
----
-
-## Screenshots
-
-The following screenshots demonstrate the main functionality of the application.
-
-### 1. Live Packet Capture
-
-Real-time network packets captured and displayed through the desktop GUI.
-
-![Live Packet Capture](screenshots/01_live_capture.jpeg)
-
-### 2. Packet Details and Inspector
-
-Detailed inspection of a selected packet, including source and destination information, protocol, ports, packet length, TTL, and payload preview.
-
-![Packet Details](screenshots/02_packet_details.jpeg)
-
-### 3. Protocol Filtering and Statistics
-
-Protocol-based filtering with packet statistics and percentage distribution.
-
-![Protocol Filtering](screenshots/03_protocol_filter.jpeg)
-
-### 4. Offline PCAP Analysis
-
-A saved network capture imported and analyzed through the application's offline PCAP workflow.
-
-![PCAP Analysis](screenshots/04_pcap_analysis.jpeg)
-
-### 5. Testing and Export
-
-Application export controls and automated test verification.
-
-![Testing and Export](screenshots/05_tests_and_export.jpeg)
 
 ---
 
@@ -218,6 +208,8 @@ CodeAlpha_BasicNetworkSniffer/
 └── requirements.txt
 ```
 
+Generated local files and environment-specific artifacts are excluded through `.gitignore`.
+
 ---
 
 ## Requirements
@@ -225,13 +217,13 @@ CodeAlpha_BasicNetworkSniffer/
 - Python 3.10 or newer
 - Windows, Linux, or macOS
 - Scapy
-- pytest for the automated test suite
+- pytest
 
 For live packet capture, administrator/root privileges may be required depending on the operating system and packet-capture driver configuration.
 
 ### Windows
 
-Scapy packet capture may require a compatible packet-capture driver such as **Npcap**.
+On Windows, Scapy packet capture may require a compatible packet-capture driver such as **Npcap**.
 
 ---
 
@@ -255,13 +247,22 @@ python -c "import scapy, pytest; print('Scapy:', scapy.__version__); print('Pyte
 
 ### GUI Application
 
-From the project root:
+Start the desktop GUI from the project root:
 
 ```powershell
 python src\gui.py
 ```
 
-The desktop application provides controls for live capture, offline PCAP analysis, packet inspection, protocol statistics, and data export.
+The GUI provides controls for:
+
+- live packet capture
+- protocol filtering
+- packet inspection
+- protocol statistics
+- PCAP import
+- PCAP saving
+- CSV export
+- JSON export
 
 ### Terminal Sniffer
 
@@ -277,7 +278,7 @@ For a limited live capture:
 python src\sniffer.py --count 10
 ```
 
-To analyze an existing capture file:
+To analyze an existing capture:
 
 ```powershell
 python src\sniffer.py --read "path\to\capture.pcap"
@@ -300,7 +301,7 @@ Press `Ctrl+C` to stop an unlimited live capture.
 
 ### Packet Inspection
 
-Select any displayed packet to inspect:
+Selecting a captured packet displays information such as:
 
 ```text
 Timestamp
@@ -319,7 +320,7 @@ Payload (TEXT)
 
 1. Click **Open PCAP**.
 2. Select a `.pcap`, `.pcapng`, or `.cap` file.
-3. Wait for the offline analysis to finish.
+3. Wait for offline analysis to finish.
 4. Review the packet table and protocol statistics.
 5. Select packets to inspect their details.
 
@@ -327,7 +328,7 @@ Payload (TEXT)
 
 ## Packet Information
 
-The packet table provides:
+The main packet table can display:
 
 ```text
 Timestamp
@@ -353,7 +354,7 @@ The payload preview is intentionally limited to the first **64 bytes** to keep t
 
 ## Protocol Filters
 
-The application currently supports:
+The application supports:
 
 ```text
 ALL
@@ -364,7 +365,27 @@ ICMP
 ARP
 ```
 
-Selecting a protocol filter limits the packets displayed and updates the protocol statistics accordingly.
+Selecting a filter limits the packets displayed and updates the protocol statistics accordingly.
+
+---
+
+## Offline PCAP Analysis
+
+The sniffer can analyze previously captured traffic from supported capture formats:
+
+```text
+.pcap
+.pcapng
+.cap
+```
+
+Example:
+
+```powershell
+python src\sniffer.py --read "path\to\capture.pcap"
+```
+
+The offline workflow is useful for testing, demonstrations, and analyzing saved traffic without starting a new live capture.
 
 ---
 
@@ -399,15 +420,15 @@ payload_text
 
 ### JSON Export
 
-The JSON export contains the same analyzed packet information in structured JSON format.
+The JSON export stores the analyzed packet information in structured JSON format.
 
-CSV and JSON export are available for analyzed packets from both live capture sessions and imported PCAP files.
+CSV and JSON export are available for analyzed packets from both live-capture sessions and imported PCAP data.
 
 ---
 
 ## Testing
 
-The project includes an automated pytest-based test suite.
+The project includes an automated pytest-based backend test suite.
 
 Run the tests from the project root:
 
@@ -445,6 +466,44 @@ docs/TEST_RESULTS.md
 
 ---
 
+## Evidence Screenshots
+
+The repository includes five screenshots demonstrating the application's primary functionality.
+
+### 1. Live Packet Capture
+
+Real-time packets captured and displayed through the desktop GUI.
+
+![Live Packet Capture](screenshots/01_live_capture.jpeg)
+
+### 2. Packet Details and Inspector
+
+A selected packet is inspected, showing source and destination information, protocol, ports, packet length, TTL, and payload preview.
+
+![Packet Details](screenshots/02_packet_details.jpeg)
+
+### 3. Protocol Filtering and Statistics
+
+Protocol filtering and packet statistics are demonstrated through the GUI.
+
+![Protocol Filtering](screenshots/03_protocol_filter.jpeg)
+
+### 4. Offline PCAP Analysis
+
+A saved network capture is imported and analyzed through the offline workflow.
+
+![PCAP Analysis](screenshots/04_pcap_analysis.jpeg)
+
+### 5. Testing and Export
+
+Application export functionality and automated test verification are demonstrated.
+
+![Testing and Export](screenshots/05_tests_and_export.jpeg)
+
+See [`screenshots/README.md`](screenshots/README.md) for the screenshot evidence index.
+
+---
+
 ## Security and Ethical Use
 
 This project is intended strictly for **educational, authorized, and defensive network analysis**.
@@ -459,19 +518,25 @@ By using this project, you are responsible for complying with applicable laws, r
 
 ---
 
-## CodeAlpha Task Mapping
+## CodeAlpha Task 1 Mapping
 
-The implementation is aligned with the CodeAlpha **Cyber Security Task 1: Basic Network Sniffer** requirements.
+The implementation is aligned with the **CodeAlpha Cyber Security Internship, Task 1: Basic Network Sniffer** workflow.
 
 | CodeAlpha Requirement | Implementation |
 |---|---|
 | Capture network traffic packets | Scapy-based live packet capture |
 | Analyze captured packets | Structured packet analysis and summaries |
-| Understand packet structure/content | Packet inspector and payload preview |
+| Understand packet structure/content | Packet inspector and limited payload preview |
 | Use Scapy or Socket | Scapy |
 | Display source/destination IPs | Packet table and packet inspector |
 | Display protocols | Protocol detection and statistics |
+| Display source/destination ports | Packet table and packet inspector |
+| Display packet length | Packet table and packet inspector |
+| Display TTL / Hop Limit | Packet table and packet inspector |
 | Display payload information | Limited HEX and printable-text preview |
+| Provide filtering | ALL, TCP, UDP, DNS, ICMP, and ARP filters |
+| Support saved captures | PCAP / PCAPNG / CAP offline analysis |
+| Export analyzed results | CSV and JSON |
 
 ---
 
@@ -480,30 +545,29 @@ The implementation is aligned with the CodeAlpha **Cyber Security Task 1: Basic 
 ### CodeAlpha Task 1: Basic Network Sniffer
 
 ```text
-Implementation        ✅ Complete
-Live Capture          ✅
-Packet Analysis       ✅
-Protocol Filtering    ✅
-GUI                   ✅
-Packet Inspector      ✅
-PCAP Import           ✅
-PCAP Saving           ✅
-CSV Export            ✅
-JSON Export           ✅
-Automated Tests       ✅ 21 passed
-Documentation         ✅
-Screenshots           ✅
+Core implementation        ✅ Complete
+Live packet capture        ✅
+Packet analysis            ✅
+Protocol identification    ✅
+Protocol filtering         ✅
+Desktop GUI                ✅
+Packet inspector           ✅
+PCAP import                ✅
+Offline analysis           ✅
+PCAP saving                ✅
+CSV export                 ✅
+JSON export                ✅
+Automated tests            ✅ 21 passed
+Documentation              ✅
+Evidence screenshots       ✅
+GitHub repository          ✅ Published
 ```
+
+The technical Task 1 implementation, testing, documentation, evidence collection, and GitHub publication are complete.
 
 ---
 
 ## Internship Submission
-
-For the CodeAlpha Cyber Security Internship, the project repository follows the required naming pattern:
-
-```text
-CodeAlpha_ProjectName
-```
 
 Repository name:
 
@@ -511,7 +575,11 @@ Repository name:
 CodeAlpha_BasicNetworkSniffer
 ```
 
-The project is prepared for the internship submission workflow, including GitHub source-code publication, project demonstration on LinkedIn, and submission through the designated CodeAlpha form.
+GitHub repository:
+
+[CodeAlpha_BasicNetworkSniffer](https://github.com/SuBhAdEeP1357/CodeAlpha_BasicNetworkSniffer/tree/main)
+
+The project is prepared for the CodeAlpha internship submission workflow, including the published GitHub repository, project demonstration material, and submission through the designated CodeAlpha process.
 
 ---
 
@@ -519,14 +587,7 @@ The project is prepared for the internship submission workflow, including GitHub
 
 **Subhadeep Adhikary**
 
-Cyber Security Intern  
-CodeAlpha Internship
-
-GitHub Repository:
-
-```text
-CodeAlpha_BasicNetworkSniffer
-```
+Cyber Security Intern - CodeAlpha
 
 ---
 
@@ -534,4 +595,4 @@ CodeAlpha_BasicNetworkSniffer
 
 This project is licensed under the **MIT License**.
 
-See the [LICENSE](LICENSE) file for the complete license text.
+See [`LICENSE`](LICENSE) for the complete license text.
